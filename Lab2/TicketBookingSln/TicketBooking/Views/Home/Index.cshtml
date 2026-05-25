@@ -1,0 +1,41 @@
+﻿@using System.Globalization
+@model TicketBooking.Models.ViewModels.EventsListViewModel
+
+<div class="row justify-content-center">
+    @foreach (var events in Model.Events ?? Enumerable.Empty<Event>())
+    {
+        <div class="col-md-6 col-lg-5 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title fw-bold text-dark mb-3">@events.Title</h4>
+                    <p class="card-text text-muted mb-4">@events.Description</p>
+                    
+                    <div class="mb-2">
+                        <strong>Price:</strong>
+                        <span class="text-success fw-bold">
+                            @events.Price.ToString("c", CultureInfo.CreateSpecificCulture("en-US"))
+                        </span>
+                    </div>
+                    
+                    <div>
+                        <strong>Category:</strong>
+                        <span class="badge bg-secondary">@events.Category</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<nav aria-label="Page navigation" class="mt-4">
+    <ul class="pagination justify-content-center">
+        @if (Model.PagingInfo.TotalPages > 1)
+        {
+            @for (int i = 1; i <= Model.PagingInfo.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.PagingInfo.CurrentPage ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
+                </li>
+            }
+        }
+    </ul>
+</nav>
