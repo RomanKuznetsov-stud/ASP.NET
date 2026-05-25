@@ -1,0 +1,12 @@
+﻿.pagination .page-item.active .page-link {
+    background-color: darkblue;
+    border-color: chocolate;
+}
+
+.pagination .page-link {
+    color: crimson;
+}
+
+ .pagination .page-link:hover {
+        color: chartreuse;
+ }

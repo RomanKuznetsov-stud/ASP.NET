@@ -1,0 +1,45 @@
+﻿@using System.Globalization
+@model List<TicketBooking.Models.Event>
+
+<div class="container mt-4">
+    <h2>Ваше бронювання</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-warning">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="row mt-4">
+            @foreach (var ev in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">@ev.Title</h5>
+                            <p class="card-text"><strong>Ціна:</strong> @ev.Price.ToString("c", CultureInfo.CreateSpecificCulture("en-US"))</p>
+                            
+                            <form asp-action="RemoveFromCart" method="post" class="mt-3">
+                                <input type="hidden" name="eventId" value="@ev.EventID" />
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Видалити</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <hr />
+        <h4>Загальна сума: <span class="text-success">@Model.Sum(x => x.Price).ToString("c", CultureInfo.CreateSpecificCulture("en-US"))</span></h4>
+        <button class="btn btn-primary mt-3">Оформити замовлення</button>
+    }
+    else
+    {
+        <div class="alert alert-info mt-4">Ви ще не обрали жодного квитка.</div>
+        <a asp-action="Index" asp-controller="Home" class="btn btn-primary">Переглянути події</a>
+    }
+</div>

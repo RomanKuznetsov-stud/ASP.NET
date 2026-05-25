@@ -1,0 +1,33 @@
+﻿@using System.Globalization
+@model TicketBooking.Models.Event
+
+<div class="col-md-6 col-lg-5 mb-4">
+    <div class="card h-100 shadow-sm">
+        <div class="card-body d-flex flex-column">
+            <h4 class="card-title fw-bold text-dark mb-3">@Model.Title</h4>
+            <p class="card-text text-muted mb-4">@Model.Description</p>
+            
+            <div class="mb-2 mt-auto">
+                <strong>Ціна:</strong>
+                <span class="text-success fw-bold">
+                    @Model.Price.ToString("c", CultureInfo.CreateSpecificCulture("en-US"))
+                </span>
+            </div>
+            <div class="mb-3">
+                <strong>Категорія:</strong>
+                <span class="badge bg-secondary">@Model.Category</span>
+            </div>
+
+            <form asp-action="AddToCart" asp-controller="Cart" method="post">
+                <input type="hidden" name="eventId" value="@Model.EventID" />
+    
+                <input type="hidden" name="returnUrl" value="@ViewContext.HttpContext.Request.Path@ViewContext.HttpContext.Request.QueryString" />
+    
+                <button type="submit" class="btn btn-success w-100">
+                    Забронювати
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
